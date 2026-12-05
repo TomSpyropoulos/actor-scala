@@ -5,7 +5,7 @@ services:
   # MongoDB Community on stock server config with no tuning flags, so no database is given an
   # advantage the others do not get. Durability is set per write by the clients instead.
   mongodb:
-    image: mongo:8.0
+    image: mongo:8.0.32
     container_name: mongodb
     ports:
       - "27017:27017"

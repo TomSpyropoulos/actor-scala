@@ -1,7 +1,7 @@
 services:
   # MQTT Broker: The central message hub for the IoT pipeline.
   mosquitto:
-    image: eclipse-mosquitto:latest
+    image: eclipse-mosquitto:2.1.2-alpine
     container_name: mosquitto
     ports:
       - "1883:1883" # Standard MQTT port
@@ -33,7 +33,7 @@ services:
 
   # cAdvisor: Collects resource usage and performance characteristics from running containers.
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:latest
+    image: gcr.io/cadvisor/cadvisor:v0.55.1
     container_name: monitoring_cadvisor
     restart: unless-stopped
     volumes:
@@ -46,7 +46,7 @@ services:
 
   # Node Exporter: Exports hardware and OS metrics from the host machine.
   node-exporter:
-    image: prom/node-exporter:latest
+    image: prom/node-exporter:v1.12.1
     container_name: monitoring_node_exporter
     restart: unless-stopped
     expose:
@@ -54,7 +54,7 @@ services:
 
   # Prometheus: Time-series database that scrapes and stores metrics from cAdvisor and Node Exporter.
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.14.0
     container_name: monitoring_prometheus
     restart: unless-stopped
     volumes:
@@ -70,7 +70,7 @@ services:
 
   # Grafana: Data visualization tool for creating dashboards based on Prometheus metrics.
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.2.0
     container_name: monitoring_grafana
     restart: unless-stopped
     expose:

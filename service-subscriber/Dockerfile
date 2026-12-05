@@ -14,7 +14,7 @@ RUN sbt compile
 RUN sbt assembly
 
 # Stage 2: Runtime
-FROM eclipse-temurin:17-jre-jammy
+FROM eclipse-temurin:17.0.20.1_1-jre-jammy
 WORKDIR /app
 COPY --from=builder /app/target/scala-*/app-assembly*.jar /app/app.jar
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

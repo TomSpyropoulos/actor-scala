@@ -11,7 +11,7 @@ services:
   # skipped silently on a volume that already holds a database, which is safe only because bench.sh
   # tears down with `down -v` between reps. The backends probe readiness at init rather than trust it.
   influxdb:
-    image: influxdb:2.7
+    image: influxdb:2.7.12
     container_name: influxdb
     ports:
       - "8086:8086"

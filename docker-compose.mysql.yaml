@@ -7,7 +7,7 @@ services:
   # MySQL: the relational counterpart to timescaledb, run on stock server config with no tuning
   # flags so neither database is given an advantage the other does not get.
   mysql:
-    image: mysql:8.4
+    image: mysql:8.4.11
     container_name: mysql
     ports:
       - "3306:3306"
